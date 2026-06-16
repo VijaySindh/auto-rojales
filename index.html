@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Autocenter Rojales — Taller Mecánico | Auto Repair</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+:root{
+  --red:#e53935;
+  --red-dark:#b71c1c;
+  --red-light:#ffebee;
+  --black:#111111;
+  --dark:#1a1a1a;
+  --dark2:#242424;
+  --gray:#888;
+  --light:#f8f8f6;
+  --white:#ffffff;
+  --border:#e5e5e0;
+  --font-head:'Inter',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--font-body);background:var(--white);color:var(--black);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(17,17,17,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.nav-logo-text{font-family:var(--font-head);font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.nav-logo-sub{font-size:11px;color:rgba(255,255,255,0.4);font-weight:400}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:rgba(255,255,255,0.6);font-size:13px;text-decoration:none;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--red);color:#fff !important;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600 !important}
+.nav-cta:hover{background:var(--red-dark) !important}
+
+/* HERO */
+.hero{background:var(--dark);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(229,57,53,0.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(229,57,53,0.5),transparent)}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(229,57,53,0.12);border:1px solid rgba(229,57,53,0.25);border-radius:20px;padding:5px 14px;font-size:12px;color:#ff8a80;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-bottom:20px}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:#e53935;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:var(--font-head);font-size:52px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.55);line-height:1.75;margin-bottom:32px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-red{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:14px 26px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;transition:background .2s,transform .1s}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:14px 26px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);font-size:15px;font-weight:500;text-decoration:none;transition:border-color .2s,background .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.05)}
+.hero-stats{display:flex;gap:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.08)}
+.hero-stat-num{font-family:var(--font-head);font-size:28px;font-weight:900;color:#fff;line-height:1}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;font-weight:400}
+.hero-right{position:relative}
+.hero-card{background:#1e1e1e;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px;margin-bottom:12px}
+.hero-card-title{font-size:11px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.service-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:10px 12px}
+.service-pill-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}
+.service-pill span{font-size:13px;color:rgba(255,255,255,0.75);font-weight:500}
+.hero-card-sm{background:#1e1e1e;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.hero-card-sm-icon{width:36px;height:36px;background:rgba(229,57,53,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.hero-card-sm-text strong{font-size:14px;color:#fff;font-weight:600;display:block}
+.hero-card-sm-text span{font-size:12px;color:rgba(255,255,255,0.4)}
+
+/* ACCENT BAR */
+.accent-bar{height:4px;background:linear-gradient(90deg,#e53935 0%,#ff7043 50%,#e53935 100%)}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--light);padding:28px 24px;border-bottom:1px solid var(--border)}
+.trust-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:10px}
+.trust-icon{width:38px;height:38px;background:var(--red-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.trust-label{font-size:13px;font-weight:700;color:var(--black);display:block;line-height:1.2}
+.trust-sub{font-size:12px;color:var(--gray)}
+.trust-divider{width:1px;height:36px;background:var(--border)}
+
+/* SECTIONS */
+.section{padding:80px 24px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-alt{background:var(--light)}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.section-title{font-family:var(--font-head);font-size:36px;font-weight:800;color:var(--black);letter-spacing:-1px;margin-bottom:12px;line-height:1.15}
+.section-sub{font-size:16px;color:var(--gray);line-height:1.7;max-width:540px;margin-bottom:48px}
+
+/* SERVICES GRID */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s,box-shadow .2s;cursor:default}
+.svc-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 12px 32px rgba(229,57,53,0.08)}
+.svc-icon{width:44px;height:44px;background:var(--red-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.svc-name{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--black);margin-bottom:6px}
+.svc-desc{font-size:14px;color:var(--gray);line-height:1.6}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center}
+.why-num{font-family:var(--font-head);font-size:42px;font-weight:900;color:var(--red);line-height:1;margin-bottom:8px}
+.why-label{font-size:15px;font-weight:700;color:var(--black);margin-bottom:6px}
+.why-desc{font-size:13px;color:var(--gray);line-height:1.65}
+
+/* REVIEWS */
+.reviews-top{display:flex;align-items:flex-start;gap:48px;margin-bottom:40px;flex-wrap:wrap}
+.rating-big{flex-shrink:0}
+.rating-score{font-family:var(--font-head);font-size:72px;font-weight:900;color:var(--black);line-height:1}
+.rating-stars{color:#f59e0b;font-size:22px;letter-spacing:3px;margin:6px 0}
+.rating-count{font-size:14px;color:var(--gray)}
+.rating-bars{flex:1;min-width:200px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-num{font-size:13px;color:var(--gray);width:8px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:8px;background:#ececea;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:#f59e0b;border-radius:4px}
+.bar-count{font-size:12px;color:var(--gray);width:28px;text-align:right;flex-shrink:0}
+.reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.review-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.review-stars{color:#f59e0b;font-size:14px;letter-spacing:1px;margin-bottom:10px}
+.review-text{font-size:14px;color:#444;line-height:1.7;margin-bottom:14px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:10px}
+.reviewer-av{width:32px;height:32px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--red);flex-shrink:0}
+.reviewer-name{font-size:13px;font-weight:700;color:var(--black)}
+.reviewer-meta{font-size:11px;color:var(--gray);margin-top:1px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.contact-card{background:var(--light);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:14px}
+.contact-icon{width:40px;height:40px;background:var(--red-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.contact-label{font-size:11px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.contact-val{font-size:15px;font-weight:700;color:var(--black);line-height:1.4}
+.contact-hint{font-size:12px;color:var(--gray);margin-top:3px}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#25d366;color:#fff;border:none;border-radius:10px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .2s}
+.wa-btn:hover{background:#1ebe5d}
+.wa-btn svg{width:22px;height:22px;fill:#fff}
+.call-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--dark);color:#fff;border:none;border-radius:10px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .2s;margin-top:10px}
+.call-btn:hover{background:#333}
+
+/* LANG BADGE */
+.lang-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.25);border-radius:20px;padding:6px 14px;font-size:13px;color:#1ebe5d;font-weight:600;margin-bottom:20px}
+
+/* FOOTER */
+footer{background:var(--dark);padding:36px 24px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:var(--font-head);font-size:16px;font-weight:700;color:#fff}
+.footer-logo span{color:var(--red)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:rgba(255,255,255,0.3);text-decoration:none}
+.footer-links a:hover{color:rgba(255,255,255,0.6)}
+
+/* OPEN BADGE */
+.open-now{display:inline-flex;align-items:center;gap:5px;background:#dcfce7;color:#166534;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;margin-left:8px}
+.open-now span{width:6px;height:6px;border-radius:50%;background:#16a34a}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero h1{font-size:36px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .trust-inner{justify-content:center}
+  .trust-divider{display:none}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .services-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v5"/><circle cx="16" cy="17" r="3"/><circle cx="7" cy="17" r="3"/><path d="M10 17H13"/></svg>
+      </div>
+      <div>
+        <div class="nav-logo-text">Autocenter Rojales</div>
+        <div class="nav-logo-sub">Taller Mecánico · Auto Repair</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:966715503" class="nav-cta">📞 Call Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <span></span>
+        Serving Rojales & Costa Blanca since 1997
+      </div>
+      <h1>Your trusted<br>garage in<br><em>Rojales</em></h1>
+      <p class="hero-sub">Full mechanical service, tyres, battery, ITV preparation and air conditioning — fast, honest, affordable. Manoli speaks English.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/34966715503" class="btn-red">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 0C5.373 0 0 5.373 0 11.994c0 2.113.554 4.095 1.523 5.815L0 24l6.335-1.505A11.952 11.952 0 0011.994 24C18.621 24 24 18.627 24 11.994 24 5.373 18.621 0 11.994 0zm0 21.818a9.816 9.816 0 01-5.004-1.37l-.36-.213-3.76.893.924-3.659-.232-.374A9.797 9.797 0 012.18 11.994c0-5.42 4.41-9.824 9.814-9.824 5.42 0 9.824 4.41 9.824 9.824 0 5.42-4.41 9.824-9.824 9.824z"/></svg>
+          Book via WhatsApp
+        </a>
+        <a href="tel:966715503" class="btn-ghost">📞 966 71 55 03</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">216</div>
+          <div class="hero-stat-label">Google reviews</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4.4★</div>
+          <div class="hero-stat-label">Average rating</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">24h</div>
+          <div class="hero-stat-label">Typical turnaround</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">EN/ES</div>
+          <div class="hero-stat-label">Bilingual service</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-title">Our services</div>
+        <div class="service-list">
+          <div class="service-pill"><div class="service-pill-dot"></div><span>Tyre sale & repair</span></div>
+          <div class="service-pill"><div class="service-pill-dot"></div><span>Battery replacement</span></div>
+          <div class="service-pill"><div class="service-pill-dot"></div><span>Air conditioning</span></div>
+          <div class="service-pill"><div class="service-pill-dot"></div><span>General mechanics</span></div>
+          <div class="service-pill"><div class="service-pill-dot"></div><span>ITV preparation</span></div>
+          <div class="service-pill"><div class="service-pill-dot"></div><span>Annual service</span></div>
+        </div>
+      </div>
+      <div class="hero-card-sm">
+        <div class="hero-card-sm-icon">🇬🇧</div>
+        <div class="hero-card-sm-text">
+          <strong>English spoken</strong>
+          <span>Ask for Manoli — no language barrier</span>
+        </div>
+      </div>
+      <div class="hero-card-sm" style="margin-top:10px">
+        <div class="hero-card-sm-icon">⭐</div>
+        <div class="hero-card-sm-text">
+          <strong>"First class customer service"</strong>
+          <span>Fran Gray — Google Review, 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="accent-bar"></div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">⚡</div>
+      <div>
+        <span class="trust-label">Same-day service</span>
+        <span class="trust-sub">Most repairs completed same day</span>
+      </div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🇬🇧</div>
+      <div>
+        <span class="trust-label">English spoken</span>
+        <span class="trust-sub">Manoli speaks perfect English</span>
+      </div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">💰</div>
+      <div>
+        <span class="trust-label">Fair, transparent prices</span>
+        <span class="trust-sub">Honest quotes before any work starts</span>
+      </div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">📍</div>
+      <div>
+        <span class="trust-label">Est. since 1997</span>
+        <span class="trust-sub">Serving Rojales for over 25 years</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="section-eyebrow">What we do</div>
+    <h2 class="section-title">Complete auto services</h2>
+    <p class="section-sub">Everything your vehicle needs — diagnosed honestly, fixed fast, priced fairly.</p>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">🛞</div>
+        <div class="svc-name">Tyre sale & repair</div>
+        <div class="svc-desc">All major brands available. Puncture repair, balancing and fitting. Ready same day in most cases.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🔋</div>
+        <div class="svc-name">Battery replacement</div>
+        <div class="svc-desc">Battery test, supply and fitting on the spot. Don't get stranded — we stock a full range for all vehicles.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">❄️</div>
+        <div class="svc-name">Air conditioning</div>
+        <div class="svc-desc">AC recharge, leak diagnosis and repair. Essential for the Costa Blanca summer — we get it done fast.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🔧</div>
+        <div class="svc-name">General mechanics</div>
+        <div class="svc-desc">Brakes, suspension, oil change, timing belts, exhaust and more. All makes and models welcome.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">📋</div>
+        <div class="svc-name">ITV preparation</div>
+        <div class="svc-desc">Full pre-inspection check to make sure your vehicle passes first time. We handle the repairs too.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🗓️</div>
+        <div class="svc-name">Annual service</div>
+        <div class="svc-desc">Comprehensive vehicle health check. Oil, filters, brakes, tyres, lights, fluids — the full picture.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-eyebrow">Why choose us</div>
+    <h2 class="section-title">Built on trust, not just repairs</h2>
+    <p class="section-sub">We've been looking after cars in Rojales since 1997. Here's what keeps customers coming back.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">216</div>
+        <div class="why-label">Verified Google reviews</div>
+        <div class="why-desc">Real feedback from local expats and residents. A 4.4-star average built over decades of honest work.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">24h</div>
+        <div class="why-label">Average repair time</div>
+        <div class="why-desc">We know you need your car. Most repairs are completed within 24 hours, many on the same day.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">25+</div>
+        <div class="why-label">Years serving Rojales</div>
+        <div class="why-desc">Established in 1997. We're not going anywhere — and neither is our commitment to the local community.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="section-inner">
+    <div class="section-eyebrow">Customer reviews</div>
+    <h2 class="section-title">What people say</h2>
+    <div class="reviews-top">
+      <div class="rating-big">
+        <div class="rating-score">4.4</div>
+        <div class="rating-stars">★★★★☆</div>
+        <div class="rating-count">Based on 216 Google reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row"><div class="bar-num">5</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><div class="bar-count">134</div></div>
+        <div class="bar-row"><div class="bar-num">4</div><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><div class="bar-count">39</div></div>
+        <div class="bar-row"><div class="bar-num">3</div><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><div class="bar-count">13</div></div>
+        <div class="bar-row"><div class="bar-num">2</div><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><div class="bar-count">9</div></div>
+        <div class="bar-row"><div class="bar-num">1</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-count">21</div></div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"First class customer service — my car was fixed within 24 hours. Manoli helped speed up the repair and the price was very reasonable. I use the garage for all my needs including the annual service."</div>
+        <div class="reviewer">
+          <div class="reviewer-av">FG</div>
+          <div>
+            <div class="reviewer-name">Fran Gray</div>
+            <div class="reviewer-meta">Local Guide · 30 reviews · 1 month ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Excellent service as always from the team at Autocenter Rojales. Reliable, professional and always friendly. Would not go anywhere else for my car."</div>
+        <div class="reviewer">
+          <div class="reviewer-av">SP</div>
+          <div>
+            <div class="reviewer-name">Stephen Prideaux-Perez</div>
+            <div class="reviewer-meta">Local Guide · 78 reviews · 7 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Needed a battery immediately and they sorted me out and fitted it on the spot. Brilliant, quick service. Couldn't have been more helpful."</div>
+        <div class="reviewer">
+          <div class="reviewer-av">JM</div>
+          <div>
+            <div class="reviewer-name">James Morris</div>
+            <div class="reviewer-meta">Verified Google review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"All the staff offer an excellent level of expertise. Brought my car in for AC — diagnosed and fixed the same afternoon. Excellent service."</div>
+        <div class="reviewer">
+          <div class="reviewer-av">CR</div>
+          <div>
+            <div class="reviewer-name">Carol Reynolds</div>
+            <div class="reviewer-meta">Verified Google review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Find us</div>
+    <h2 class="section-title">Come and see us</h2>
+    <p class="section-sub">Located in the centre of Rojales. Easy parking, walk-ins welcome.</p>
+
+    <div class="lang-badge">
+      🇬🇧 English spoken — just ask for Manoli
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">C. Constitución, 59<br>03170 Rojales, Alicante</div>
+          <div class="contact-hint">Easy to find in Rojales town centre</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">966 71 55 03</div>
+          <div class="contact-hint">Call or WhatsApp — we answer fast</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Opening hours</div>
+          <div class="contact-val">Mon – Fri: 9am – 6pm</div>
+          <div class="contact-hint">Saturday: 9am – 1pm · Closed Sunday</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🚗</div>
+        <div>
+          <div class="contact-label">We work on</div>
+          <div class="contact-val">All makes & models</div>
+          <div class="contact-hint">Cars, vans, SUVs — left & right hand drive</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/34966715503?text=Hola%20Autocenter%20Rojales%2C%20I%20would%20like%20to%20book%20an%20appointment." class="wa-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 0C5.373 0 0 5.373 0 11.994c0 2.113.554 4.095 1.523 5.815L0 24l6.335-1.505A11.952 11.952 0 0011.994 24C18.621 24 24 18.627 24 11.994 24 5.373 18.621 0 11.994 0zm0 21.818a9.816 9.816 0 01-5.004-1.37l-.36-.213-3.76.893.924-3.659-.232-.374A9.797 9.797 0 012.18 11.994c0-5.42 4.41-9.824 9.814-9.824 5.42 0 9.824 4.41 9.824 9.824 0 5.42-4.41 9.824-9.824 9.824z"/></svg>
+      Book an appointment on WhatsApp
+    </a>
+    <a href="tel:966715503" class="call-btn">
+      📞 Call us — 966 71 55 03
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Autocenter <span>Rojales</span></div>
+    <div class="footer-copy">© 2025 Autocenter Rojales S.L. · C. Constitución, 59, Rojales · CIF B53173647</div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
